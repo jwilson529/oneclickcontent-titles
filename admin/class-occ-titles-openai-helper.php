@@ -22,6 +22,9 @@ defined( 'ABSPATH' ) || exit;
  */
 class Occ_Titles_OpenAI_Helper {
 
+	/** OpenAI model listing and generation use the same API version. */
+	private const OPENAI_API_URL = 'https://api.openai.com/v1/'; // phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- Support the plugin's own OpenAI key on WordPress 5.0+.
+
 	/**
 	 * Stored value used when the plugin should choose the model.
 	 *
@@ -114,7 +117,7 @@ class Occ_Titles_OpenAI_Helper {
 		$system_instruction = $this->build_title_instructions( $count, $style, $seed_title, $variation, $keyword, $voice_profile, $voice_samples, $intent, $keywords, $ellipsis );
 
 		// Use the Responses API for text generation.
-		$endpoint = 'https://api.openai.com/v1/responses';
+		$endpoint = self::OPENAI_API_URL . 'responses';
 
 		$body = wp_json_encode(
 			array(
@@ -421,7 +424,7 @@ class Occ_Titles_OpenAI_Helper {
 		}
 
 		$response = wp_remote_get(
-			'https://api.openai.com/v1/models',
+			self::OPENAI_API_URL . 'models',
 			array(
 				'headers' => array(
 					'Content-Type'  => 'application/json',

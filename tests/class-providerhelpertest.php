@@ -184,6 +184,7 @@ class ProviderHelperTest extends Occ_Titles_Test_Case {
 		$result = $helper->generate_titles_google( 'secret-key', 'Body copy for testing.' );
 
 		$this->assertIsArray( $result );
+		$this->assertSame( 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', $captured['endpoint'] );
 		$this->assertStringNotContainsString( 'secret-key', $captured['endpoint'] );
 		$this->assertSame( 'secret-key', $captured['args']['headers']['x-goog-api-key'] );
 	}
@@ -347,7 +348,9 @@ class ProviderHelperTest extends Occ_Titles_Test_Case {
 		$this->prime_helper_environment();
 
 		Functions\when( 'wp_remote_get' )->alias(
-			function () {
+			function ( $endpoint, $args ) {
+				$this->assertSame( 'https://api.openai.com/v1/models', $endpoint );
+				$this->assertSame( 'Bearer secret-key', $args['headers']['Authorization'] );
 				return array( 'response' => array( 'code' => 200 ) );
 			}
 		);
@@ -502,7 +505,9 @@ class ProviderHelperTest extends Occ_Titles_Test_Case {
 		$this->prime_helper_environment();
 
 		Functions\when( 'wp_remote_get' )->alias(
-			function () {
+			function ( $endpoint, $args ) {
+				$this->assertSame( 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000', $endpoint );
+				$this->assertSame( 'secret-key', $args['headers']['x-goog-api-key'] );
 				return array( 'response' => array( 'code' => 200 ) );
 			}
 		);

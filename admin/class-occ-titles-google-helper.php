@@ -22,6 +22,9 @@ defined( 'ABSPATH' ) || exit;
  */
 class Occ_Titles_Google_Helper {
 
+	/** Gemini model listing and generation share the same API version. */
+	private const GEMINI_MODELS_URL = 'https://generativelanguage.googleapis.com/v1beta/models'; // phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- Support the plugin's own Gemini key on WordPress 5.0+.
+
 	/**
 	 * Stored value used when the plugin should choose the model.
 	 *
@@ -357,7 +360,7 @@ class Occ_Titles_Google_Helper {
 	 * @return string
 	 */
 	private static function get_generate_content_endpoint( $model ) {
-		return "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent";
+		return self::GEMINI_MODELS_URL . "/{$model}:generateContent";
 	}
 
 	/**
@@ -396,7 +399,7 @@ class Occ_Titles_Google_Helper {
 		$page_token = '';
 
 		do {
-			$endpoint = 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000';
+			$endpoint = self::GEMINI_MODELS_URL . '?pageSize=1000';
 			if ( '' !== $page_token ) {
 				$endpoint .= '&pageToken=' . rawurlencode( $page_token );
 			}

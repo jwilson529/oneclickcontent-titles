@@ -273,4 +273,21 @@ class OpenRouterHelperTest extends Occ_Titles_Test_Case {
 		( new Occ_Titles_OpenRouter_Helper() )->ajax_action();
 		$this->assertTrue( true );
 	}
+
+	/**
+	 * The settings link must open the keys page on the provider's website.
+	 *
+	 * @return void
+	 */
+	public function test_openrouter_key_page_link() {
+		Functions\when( 'esc_attr' )->returnArg();
+		Functions\when( 'esc_url' )->returnArg();
+		Functions\when( 'wp_kses_post' )->returnArg();
+
+		ob_start();
+		( new Occ_Titles_OpenRouter_Helper() )->key_field();
+		$html = ob_get_clean();
+
+		$this->assertStringContainsString( 'href="https://openrouter.ai/settings/keys"', $html );
+	}
 }

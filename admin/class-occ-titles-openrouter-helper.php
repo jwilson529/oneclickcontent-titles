@@ -12,7 +12,11 @@ defined( 'ABSPATH' ) || exit;
  * Connects Title Assistant to OpenRouter without provider-specific model restrictions.
  */
 class Occ_Titles_OpenRouter_Helper extends Occ_Titles_OpenAI_Helper {
-	const API_URL          = 'https://openrouter.ai/api/v1/';
+
+	/** OpenRouter hosts both the API and the account settings page. */
+	private const OPENROUTER_URL = 'https://openrouter.ai'; // phpcs:ignore PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- Support user-selected OpenRouter models and per-plugin keys on WordPress 5.0+.
+
+	const API_URL          = self::OPENROUTER_URL . '/api/v1/';
 	const MODELS_CACHE_KEY = 'occ_titles_openrouter_models';
 
 	/**
@@ -107,7 +111,13 @@ class Occ_Titles_OpenRouter_Helper extends Occ_Titles_OpenAI_Helper {
 	public function key_field() {
 		printf( '<input type="password" class="occ_titles-field-input" id="occ_titles_openrouter_api_key" name="occ_titles_openrouter_api_key" autocomplete="new-password" value="%s" />', esc_attr( get_option( 'occ_titles_openrouter_api_key', '' ) ) );
 		echo '<p class="description">';
-		echo wp_kses_post( __( 'Use your own <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">OpenRouter API key</a>. Content is sent through OpenRouter to the model provider. Usage is billed to your OpenRouter account.', 'oneclickcontent-titles' ) );
+		echo wp_kses_post(
+			sprintf(
+				/* translators: %s: URL of the OpenRouter API keys page. */
+				__( 'Use your own <a href="%s" target="_blank" rel="noopener noreferrer">OpenRouter API key</a>. Content is sent through OpenRouter to the model provider. Usage is billed to your OpenRouter account.', 'oneclickcontent-titles' ),
+				esc_url( self::OPENROUTER_URL . '/settings/keys' )
+			)
+		);
 		echo '</p>';
 	}
 
