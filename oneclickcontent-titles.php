@@ -58,8 +58,7 @@ register_activation_hook( __FILE__, 'occ_titles_activate' );
 register_deactivation_hook( __FILE__, 'occ_titles_deactivate' );
 
 /**
- * The core plugin class that is used to define internationalization,
- * admin-specific hooks, and public-facing site hooks.
+ * Load the core class for internationalization and admin hooks.
  */
 require plugin_dir_path( __FILE__ ) . 'includes/class-occ-titles.php';
 
