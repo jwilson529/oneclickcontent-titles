@@ -15,7 +15,7 @@
  * Plugin Name:       OneClickContent - Titles
  * Plugin URI:        https://oneclickcontent.com
  * Description:       Free AI title assistant for WordPress from the go-to bring-your-own-key AI plugin line. Use your own OpenAI, Google Gemini, or OpenRouter API key.
- * Version:           2.2.0
+ * Version:           2.2.1
  * Requires at least: 5.0
  * Requires PHP:      7.2
  * Author:            James Wilson
@@ -34,7 +34,7 @@ defined( 'ABSPATH' ) || exit;
  * Currently plugin version.
  * Use SemVer - https://semver.org
  */
-define( 'OCC_TITLES_VERSION', '2.2.0' );
+define( 'OCC_TITLES_VERSION', '2.2.1' );
 
 /**
  * The code that runs during plugin activation.

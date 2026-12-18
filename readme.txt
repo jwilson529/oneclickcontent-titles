@@ -4,7 +4,7 @@ Donate link: https://oneclickcontent.com/donate/
 Tags: ai, seo, titles, openai, openrouter
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 Requires PHP: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -117,6 +117,11 @@ API keys and generated title results are stored in your WordPress database. Opti
 
 == Changelog ==
 
+= 2.2.1 =
+* Stopped loading an unused stylesheet and a blocking script on public pages. The title assistant still loads in the editor.
+* Verified compatibility with WordPress 7.2.
+* Added automated checks for the release ZIP, provider requests, and the OpenRouter key settings link.
+
 = 2.2.0 =
 * Add OpenRouter with searchable text models, manual model IDs, and an explicit key/model test.
 * Verify compatibility with WordPress 7.1 and update directory metadata.
@@ -201,6 +206,9 @@ API keys and generated title results are stored in your WordPress database. Opti
 * Added richer scoring and title comparison experience.
 
 == Upgrade Notice ==
+
+= 2.2.1 =
+Removes two unnecessary requests from public pages. Your provider, model, and editor settings stay the same.
 
 = 2.2.0 =
 Adds optional OpenRouter support and fixes overlapping settings saves. Existing provider and model selections are preserved. To use OpenRouter, select it in settings, enter your key, choose and test a model, then Save Changes.

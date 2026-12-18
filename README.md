@@ -2,7 +2,7 @@
 
 ![Plugin Banner](assets/banner-772x250.png)
 
-Version: 2.2.0
+Version: 2.2.1
 
 Free BYO-key AI title assistant for WordPress from the OneClickContent plugin line. Use your own OpenAI, Google Gemini, or OpenRouter API key to generate, compare, score, and apply post titles directly in the editor.
 
@@ -19,6 +19,10 @@ OneClickContent is the home for free, bring-your-own-key AI plugins for WordPres
 - Load Google Gemini model choices from the API when available.
 - Built-in training and help screens for editorial teams.
 - Keep the workflow inside WordPress instead of bouncing between external AI tools and the editor.
+
+## What Is New In v2.2.1
+
+Public pages now make two fewer requests. The plugin loads its editor controls only where you use them. This release also verifies WordPress 7.2 compatibility.
 
 ## What Is New In v2.2.0
 
@@ -171,6 +175,12 @@ API keys and generated title results are stored in your WordPress database. Opti
 - Google privacy policy: https://policies.google.com/privacy
 
 ## Changelog
+
+### 2.2.1
+
+- Stopped loading an unused stylesheet and a blocking script on public pages. The title assistant still loads in the editor.
+- Verified compatibility with WordPress 7.2.
+- Added automated checks for the release ZIP, provider requests, and the OpenRouter key settings link.
 
 ### 2.2.0
 

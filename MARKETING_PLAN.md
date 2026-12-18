@@ -173,3 +173,7 @@ Move this forward by deciding:
 ## Release 2.2.0
 
 OpenRouter joins OpenAI and Google Gemini as an optional bring-your-own-key provider. The release adds searchable text models, manual model IDs, and an explicit sample test while retaining the existing editor workflow. Existing provider selections remain unchanged. Screenshot 2 now shows the verified OpenRouter connection and model picker; screenshots 1 and 3 retain the current editor workflow.
+
+## Release 2.2.1
+
+The title assistant now avoids loading unused CSS and JavaScript on public pages. Editors keep their existing workflow and saved provider settings. Tested with WordPress 7.2.

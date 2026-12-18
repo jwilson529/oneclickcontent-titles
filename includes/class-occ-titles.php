@@ -64,7 +64,7 @@ class Occ_Titles {
 		if ( defined( 'OCC_TITLES_VERSION' ) ) {
 			$this->version = OCC_TITLES_VERSION;
 		} else {
-			$this->version = '2.2.0';
+			$this->version = '2.2.1';
 		}
 		$this->plugin_name = 'oneclickcontent-titles';
 
