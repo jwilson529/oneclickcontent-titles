@@ -3,7 +3,7 @@ Contributors: jwilson529
 Donate link: https://oneclickcontent.com/donate/
 Tags: ai, seo, titles, openai, openrouter
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 2.2.0
 Requires PHP: 7.2
 License: GPLv2 or later
